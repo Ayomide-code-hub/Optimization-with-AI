@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reusable Pricing Card</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+    }
+
+    .pricing {
+      width: 100%;
+      max-width: 320px;
+      background: #fff;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+      padding: 25px;
+      border-radius: 12px;
+      text-align: left;
+    }
+
+    .title {
+      font-size: 22px;
+      font-weight: bold;
+      margin-top: 0;
+    }
+
+    .price {
+      font-size: 24px;
+      color: green;
+      font-weight: bold;
+    }
+
+    .features {
+      list-style: none;
+      padding: 0;
+    }
+
+    .features li {
+      padding: 10px 4px;
+      border-bottom: 1px solid #eee;
+    }
+
+    .btn {
+      width: 100%;
+      background: blue;
+      color: white;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 6px;
+      margin-top: 15px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .btn:hover {
+      background: darkblue;
+    }
+
+    .btn:focus-visible {
+      outline: 3px solid #80bfff;
+      outline-offset: 3px;
+    }
+
+    .btn:disabled {
+      cursor: default;
+      opacity: 0.75;
+    }
+
+    .message {
+      margin-bottom: 0;
+      color: green;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <main id="pricing-container" aria-label="Available pricing plans"></main>
+
+  <script>
+    // Reusable pricing card component.
+    function Card(title, price, features) {
+      const card = document.createElement("section");
+      card.className = "pricing";
+
+      const heading = document.createElement("h2");
+      heading.className = "title";
+      heading.textContent = title;
+
+      const priceText = document.createElement("p");
+      priceText.className = "price";
+      priceText.textContent = price;
+
+      const featureList = document.createElement("ul");
+      featureList.className = "features";
+
+      features.forEach((feature) => {
+        const item = document.createElement("li");
+        item.textContent = feature;
+        featureList.appendChild(item);
+      });
+
+      const button = document.createElement("button");
+      button.className = "btn";
+      button.type = "button";
+      button.textContent = "Start Trial";
+
+      const message = document.createElement("p");
+      message.className = "message";
+      message.setAttribute("aria-live", "polite");
+
+      button.addEventListener("click", () => {
+        message.textContent = "Your trial selection was successful!";
+        button.textContent = "Selected";
+        button.disabled = true;
+      });
+
+      card.append(heading, priceText, featureList, button, message);
+      return card;
+    }
+
+    const pricingContainer = document.getElementById("pricing-container");
+
+    pricingContainer.appendChild(
+      Card("Basic Plan", "$9.99 /month", [
+        "1 GB Storage",
+        "Basic Support",
+        "All Core Features"
+      ])
+    );
+
+    // Example: create another plan by calling Card() with new values.
+    // pricingContainer.appendChild(
+    //   Card("Pro Plan", "$19.99 /month", [
+    //     "10 GB Storage",
+    //     "Priority Support",
+    //     "All Core Features"
+    //   ])
+    // );
+  </script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+Cursor AI Prompt Used
+
+I have a broken HTML and CSS pricing card component. Please inspect the code, identify all layout and styling errors, and fix them.
+
+Requirements:
+1. Correct all HTML and CSS errors.
+2. Fix the box-shadow property and missing HTML closing tags.
+3. Make the pricing card responsive on mobile and desktop.
+4. Improve the card's spacing, alignment, border radius, and appearance.
+5. Make the Start Trial button functional using JavaScript.
+6. Refactor the code into a reusable Card(title, price, features) component.
+7. Ensure the component can display different pricing plans by passing different titles, prices, and feature lists.
+8. Add proper button interaction and feedback.
+9. Use clean, readable, and maintainable code.
+10. Return the complete updated HTML, CSS, and JavaScript code in one file.
+
+Explain the errors you discovered and how you fixed them.
